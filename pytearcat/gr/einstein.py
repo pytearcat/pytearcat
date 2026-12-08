@@ -5,15 +5,10 @@ from pytearcat.tensor.core import config
 from pytearcat.tensor.tensor import construct, tensor_series, Tensor
 from .riemann import calculate_riemann
 from .ricci import calculate_ricci, calculate_ricci_scalar
-from pytearcat.tensor.core.core import core_calc,display_IP,Latex_IP
+from pytearcat.tensor.core.core import display_IP,Latex_IP
 
-if core_calc == 'sp':
 
-    from pytearcat.tensor.core.core import diff, Rational, sympify, factor
-
-elif core_calc == 'gp':
-
-    from pytearcat.tensor.core.core import diff, divide, simplify
+from pytearcat.tensor.core.core import diff, Rational, sympify, factor
 
 def calculate_einstein(All = False):
 
@@ -66,13 +61,8 @@ def calculate_einstein(All = False):
 
             if Einstein_list[m][n] == False:
 
-                if core_calc == 'sp':
 
-                    EinstTemp = Ricci_local.tensor[0][m][n] - Rational(1,2)*(g[0][m][n])*R
-
-                elif core_calc == 'gp':
-
-                    EinstTemp = Ricci_local.tensor[0][m][n] - divide(1,2)[0]*(g[0][m][n])*R
+                EinstTemp = Ricci_local.tensor[0][m][n] - Rational(1,2)*(g[0][m][n])*R
 
                 if config.ord_status == True:
 
@@ -80,13 +70,8 @@ def calculate_einstein(All = False):
 
                 else:
 
-                    if core_calc == 'sp':
 
-                        Einstein.tensor[0][m][n] = sympify(factor(EinstTemp))
-
-                    elif core_calc == 'gp':
-
-                        Einstein.tensor[0][m][n] = simplify(EinstTemp)
+                    Einstein.tensor[0][m][n] = sympify(factor(EinstTemp))
 
                 Einstein_list[m][n] = True
 

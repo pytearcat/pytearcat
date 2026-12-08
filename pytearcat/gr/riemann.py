@@ -2,7 +2,7 @@ from tqdm import tqdm_notebook
 from itertools import product as iterprod 
 
 from pytearcat.tensor.misc import new_ten,reload_all
-from pytearcat.tensor.core.core import factor, display_IP, Latex_IP,core_calc,simplify
+from pytearcat.tensor.core.core import factor, display_IP, Latex_IP, simplify
 from pytearcat.tensor.core import config
 from pytearcat.tensor.tensor import construct, tensor_series, Tensor
 
@@ -92,13 +92,8 @@ def calculate_riemann(default = True, All = False):
 
                     Right += (Ch2[countk][countb][countd]*Ch1[counta][countk][countc] - Ch2[countk][countb][countc]*Ch1[counta][countk][countd])#.simplify()
 
-                if core_calc == 'gp':
 
-                    Rie_val = simplify(Value + Right)                   
-
-                elif core_calc == 'sp':
-
-                    Rie_val = factor((Value + Right))
+                Rie_val = factor((Value + Right))
 
                 if config.ord_status == True:
 
@@ -199,13 +194,8 @@ def calculate_riemann(default = True, All = False):
 
                 else:
 
-                    if core_calc == 'gp':
 
-                        Rie_val = simplify(Rie_val)                   
-
-                    elif core_calc == 'sp':
-
-                        Rie_val = factor(Rie_val)
+                    Rie_val = factor(Rie_val)
 
                     Riem8[counta][countb][countc][countd] = Rie_val
 

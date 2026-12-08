@@ -13,11 +13,6 @@ As a Python package, Pytearcat can be installed through pip using
 ```bash
 pip install pytearcat
 ```
-To use the Giacpy core in Pytearcat, the user must explicitly indicate during the package installation that the installer must include the Giacpy module in the process. This is done through
-
-```bash
-pip install pytearcat[giapy]
-```
 
 ## File structure summary
 Inside the Pytearcat package, there are two sub-packages named _gr_ and _tensor_. Inside the first one, there are six modules related to GR expressions. These libraries allow calculating quantities that are very common in GR, such as the Christoffel symbols (first and the second kind, _christoffel.py_), the Ricci tensor and the Ricci scalar (_ricci.py_), the Riemann tensor (_riemann.py_) and the Einstein tensor (_einstein.py_). Also, there is a module to define the metric (_metric.py_) and another to calculate the geodesics (_geodesic.py_).

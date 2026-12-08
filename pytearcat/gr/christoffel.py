@@ -3,15 +3,10 @@ from itertools import product as iterprod
 from pytearcat.tensor.misc import new_ten,reload_all
 from pytearcat.tensor.core import config
 from pytearcat.tensor.tensor import tensor_series, Tensor
-from pytearcat.tensor.core.core import core_calc, display_IP, Math_IP, Latex_IP
+from pytearcat.tensor.core.core import display_IP, Math_IP, Latex_IP
 
-if core_calc == 'sp':
 
-    from pytearcat.tensor.core.core import diff, Rational, factor
-
-elif core_calc == 'gp':
-
-    from pytearcat.tensor.core.core import diff, divide, simplify,series
+from pytearcat.tensor.core.core import diff, Rational, factor
 
 def D(element,i):
 
@@ -207,13 +202,8 @@ def calculate_christoffel(First_kind=True,Second_kind=True):
 
         return Christoffel
 
-    if core_calc == 'gp':
 
-        display_IP(Latex_IP(description))
-
-    elif core_calc == 'sp':
-
-        display_IP(Latex_IP(description))
+    display_IP(Latex_IP(description))
 
     for p in tqdm_notebook(iterprod(range(dim),repeat=3),total=dim**3):
 
@@ -225,13 +215,8 @@ def calculate_christoffel(First_kind=True,Second_kind=True):
             
             if First_kind==True and not(calc_fk):  #First Kind ('_,_,_')
 
-                if core_calc == 'sp':
                 
-                    FirstTemp = Rational(1,2)*(diff(g.tensor[0][countm][countj],var[counti])+diff(g.tensor[0][countm][counti],var[countj])-diff(g.tensor[0][counti][countj],var[countm]))
-                
-                elif core_calc == 'gp':
-                    
-                    FirstTemp = divide(1,2)[0]*(diff(g.tensor[0][countm][countj],var[counti])+diff(g.tensor[0][countm][counti],var[countj])-diff(g.tensor[0][counti][countj],var[countm]))
+                FirstTemp = Rational(1,2)*(diff(g.tensor[0][countm][countj],var[counti])+diff(g.tensor[0][countm][counti],var[countj])-diff(g.tensor[0][counti][countj],var[countm]))
                 
                 if ord_status == True:
 
@@ -239,13 +224,8 @@ def calculate_christoffel(First_kind=True,Second_kind=True):
 
                 else:
 
-                    if core_calc == 'sp':
 
-                        Christoffel.tensor[0][countm][counti][countj] = factor(FirstTemp)
-
-                    elif core_calc == 'gp':
-
-                        Christoffel.tensor[0][countm][counti][countj] = simplify(FirstTemp)
+                    Christoffel.tensor[0][countm][counti][countj] = factor(FirstTemp)
 
                 # Simetria
                 Christoffel.tensor[0][countm][countj][counti] = Christoffel.tensor[0][countm][counti][countj]
@@ -258,27 +238,17 @@ def calculate_christoffel(First_kind=True,Second_kind=True):
                     
                 for countk in range(dim):
                     
-                    if core_calc == 'sp':
 
-                        SecondTemp += Rational(1,2)*g.tensor[3][countk][countm]*(diff(g.tensor[0][counti][countk],var[countj]) + diff(g.tensor[0][countj][countk],var[counti]) - diff(g.tensor[0][counti][countj],var[countk]) )
+                    SecondTemp += Rational(1,2)*g.tensor[3][countk][countm]*(diff(g.tensor[0][counti][countk],var[countj]) + diff(g.tensor[0][countj][countk],var[counti]) - diff(g.tensor[0][counti][countj],var[countk]) )
                 
-                    elif core_calc == 'gp':
-
-                        SecondTemp += divide(1,2)[0]*g.tensor[3][countk][countm]*(diff(g.tensor[0][counti][countk],var[countj]) + diff(g.tensor[0][countj][countk],var[counti]) - diff(g.tensor[0][counti][countj],var[countk]) )
-
                 if ord_status == True:
 
                     Christoffel.tensor[4][countm][counti][countj] = tensor_series(SecondTemp)
 
                 else:
                     
-                    if core_calc == 'sp':
 
-                        Christoffel.tensor[4][countm][counti][countj] = factor(SecondTemp)
-
-                    elif core_calc == 'gp':
-
-                        Christoffel.tensor[4][countm][counti][countj] = simplify(SecondTemp)
+                    Christoffel.tensor[4][countm][counti][countj] = factor(SecondTemp)
 
                 # Simetria
                 Christoffel.tensor[4][countm][countj][counti] = Christoffel.tensor[4][countm][counti][countj]

@@ -9,15 +9,10 @@ from pytearcat.tensor.tensor import tensor_series, Tensor
 from .christoffel import calculate_christoffel, D
 from .riemann import calculate_riemann
 
-from pytearcat.tensor.core.core import core_calc,display_IP,Latex_IP
+from pytearcat.tensor.core.core import display_IP,Latex_IP
 
-if core_calc == 'sp':
 
-    from pytearcat.tensor.core.core import diff, sympify, factor
-
-elif core_calc == 'gp':
-
-    from pytearcat.tensor.core.core import diff, simplify
+from pytearcat.tensor.core.core import diff, sympify, factor
 
 def calculate_ricci(All = False):
 
@@ -73,13 +68,8 @@ def calculate_ricci(All = False):
 
                 else:
 
-                    if core_calc == 'sp':
 
-                        Ricci.tensor[0][i][j] = sympify(factor(Temp_Ricci))
-
-                    elif core_calc == 'gp':
-
-                        Ricci.tensor[0][i][j] = simplify(Temp_Ricci)
+                    Ricci.tensor[0][i][j] = sympify(factor(Temp_Ricci))
 
                 # Simetrias
 
@@ -145,12 +135,7 @@ def calculate_ricci_scalar():
 
     else:
 
-        if core_calc == 'sp':
 
-            Ricci_Scalar = sympify(factor(Ricci_Scalar))
-
-        elif core_calc == 'gp':
-
-            Ricci_Scalar = simplify(Ricci_Scalar)
+        Ricci_Scalar = sympify(factor(Ricci_Scalar))
 
     return Ricci_Scalar
