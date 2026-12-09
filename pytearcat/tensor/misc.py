@@ -6,25 +6,15 @@ import numpy as np
 from re import findall,search
 from .core import config
 from .core import ptseries
-from .core.core import get_name, simplify, factor, expand, series as Series,core_calc
+from .core.core import get_name, simplify, factor, expand, series as Series
 from .core import core
 from .core.error import TensorSyntaxError
 from .tensor import Tensor
 
-if core_calc == 'gp':
-
-    import io
-    from contextlib import redirect_stdout
-
 def factor_pt(x):
 
-    if core_calc == 'gp':
 
-        iscoreobj = isinstance(x,core.gpcore)
-
-    elif core_calc == 'sp':
-
-        iscoreobj =  isinstance(x,core.Expr)
+    iscoreobj =  isinstance(x,core.Expr)
 
     isnumber = False
 
@@ -47,13 +37,8 @@ def factor_pt(x):
 
 def simplify_pt(x):
 
-    if core_calc == 'gp':
 
-        iscoreobj = isinstance(x,core.gpcore)
-
-    elif core_calc == 'sp':
-
-        iscoreobj =  isinstance(x,core.Expr)
+    iscoreobj =  isinstance(x,core.Expr)
 
     isnumber = False
 
@@ -75,13 +60,8 @@ def simplify_pt(x):
 
 def expand_pt(x):
 
-    if core_calc == 'gp':
 
-        iscoreobj = isinstance(x,core.gpcore)
-
-    elif core_calc == 'sp':
-
-        iscoreobj =  isinstance(x,core.Expr)
+    iscoreobj =  isinstance(x,core.Expr)
 
     isnumber = False
 
@@ -137,11 +117,7 @@ def setorder(var,n):
 
     '''
 
-    if core_calc == 'gp' and not isinstance(var,core.gpcore):
-
-        raise(TypeError("var must be a giacpy object."))
-
-    elif core_calc == 'sp' and not isinstance(var,core.Expr):
+    if not isinstance(var,core.Expr):
 
         raise(TypeError("var must be a sympy object."))
 
@@ -160,13 +136,8 @@ def series(element):
     Compute the series of an element.
     '''
 
-    if core_calc == 'gp':
 
-        string = "simplify(Series(element, x = config.ord_var, n = config.ord_n+1))"
-
-    elif core_calc == 'sp':
-
-        string = "simplify(expand(Series(element, x = config.ord_var, n = config.ord_n+1)))"
+    string = "simplify(expand(Series(element, x = config.ord_var, n = config.ord_n+1)))"
 
     result = eval(string,locals(),globals())
 

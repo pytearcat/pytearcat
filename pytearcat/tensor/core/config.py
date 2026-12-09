@@ -1,29 +1,16 @@
 from .greek import *
 
-from .core import core_calc
 from .fun import fun
 from .ptseries import *
 
-if core_calc == 'sp':
-
-    from .core import Symbol, Function
-
-elif core_calc == 'gp':
-
-    from .core import giac
+from .core import Symbol, Function
 
 # Quiero que las cosas se ejecuten en misc y pasarle el elemento listo a config para que lo guarde en las listas correspondientes
 # la razon de esto es que si queremos guardar tensores, habría que hacer import de la clase tensor y tensorclass ya importa a config
 
 def create_var(i):
 
-    if core_calc == 'sp':
-
-        def_var = "%s = Symbol('%s', real=True)"%(i,i)
-
-    elif core_calc == 'gp':
-
-        def_var = "%s = giac('%s')"%(i,i)
+    def_var = "%s = Symbol('%s', real=True)"%(i,i)
 
     exec(def_var,locals(),globals())
     
@@ -37,13 +24,7 @@ def create_var(i):
 
 def create_con(i):
 
-    if core_calc == 'gp':
-
-        string = "%s = giac('%s')"%(i,i)
-
-    elif core_calc == 'sp':
-
-        string = "%s = Symbol('%s', real=True, constant = True)"%(i,i)
+    string = "%s = Symbol('%s', real=True, constant = True)"%(i,i)
 
     exec(string,locals(),globals())
     
@@ -57,13 +38,7 @@ def create_con(i):
 
 def create_fun(f_symbol,var_symbol):
 
-    if core_calc == 'gp':
-
-        str5 = "%s=giac('%s(%s)')"%(f_symbol,f_symbol,var_symbol)
-
-    elif core_calc == 'sp':
-    
-        str5 = "%s=Function('%s', real=True, nonzero=True)(%s)"%(f_symbol,f_symbol,var_symbol)
+    str5 = "%s=Function('%s', real=True, nonzero=True)(%s)"%(f_symbol,f_symbol,var_symbol)
 
     exec(str5,locals(),globals())  
 

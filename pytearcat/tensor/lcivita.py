@@ -7,13 +7,6 @@ from .core.display import display
 from .core.interp import syntax
 from .core.tdata import Tdata, construct
 
-if core_calc == 'gp':
-
-    import io
-    from contextlib import redirect_stdout
-    from .core.display import gp_pretty_latex
-    from .core.core import sp_simplify, sp_sympify, sp_latex, sp_Array
-
 class LeviCivita():
 
     
@@ -35,13 +28,8 @@ class LeviCivita():
 
         self.convention = convention
 
-        if core_calc == 'sp':
 
-            string = 'sympify(np.nan),'*dim
-
-        elif core_calc == 'gp':
-            
-            string = 'np.nan,'*dim
+        string = 'sympify(np.nan),'*dim
 
         string = '['+string[:-1]+'],'
 
@@ -55,13 +43,8 @@ class LeviCivita():
 
         #----
 
-        if core_calc == 'sp':
 
-            string = 'sympify(np.nan),'*(dim-1)
-
-        elif core_calc == 'gp':
-            
-            string = 'np.nan,'*(dim-1)
+        string = 'sympify(np.nan),'*(dim-1)
 
         string = '['+string[:-1]+'],'
 
@@ -427,10 +410,6 @@ class LeviCivita():
 
             return self.display_spatial(index, aslist, simplify)
 
-        if core_calc == 'sp' and simplify == True:
-
-            warn("The simplify argument is intended to be used only with giacpy.\n The result is not affected when using Sympy.")
-        
         if index is None:
 
             index = self.sequence[0]
@@ -453,9 +432,8 @@ class LeviCivita():
                 break 
             k += 1
 
-        if core_calc == 'sp':
 
-            init_printing()
+        init_printing()
 
         if k == len(self.sequence):
 
@@ -474,59 +452,14 @@ class LeviCivita():
 
             if self.n == 1 and index == '^':
                 
-                if core_calc == 'sp':
 
-                    display_IP(Array(self.tensor[k]).reshape(dim,1))
-
-                elif core_calc == 'gp':
-
-                    f = io.StringIO()
-
-                    with redirect_stdout(f):
-
-                        print(latex(giac(self.tensor[k]).transpose()))
-                    out = f.getvalue()
-
-                    out = out.replace(r"\\",r"\\\\").replace("\\text{","").replace("\"}\"","").replace('\"','').replace('\\}','}').replace('\\{','{')#.replace('\\\\','\\')
-
-                    display_IP(Math_IP(gp_pretty_latex(out)))
+                display_IP(Array(self.tensor[k]).reshape(dim,1))
 
             else:
 
-                if core_calc == 'sp':
             
-                    display_IP(Array(self.tensor[k]))
+                display_IP(Array(self.tensor[k]))
 
-                elif core_calc == 'gp':
-
-                    if simplify == False:
-
-                        f = io.StringIO()
-
-                        if self.n != 1:
-                            with redirect_stdout(f):
-                                print(latex(matrix(self.tensor[k])))
-                        else:
-                             with redirect_stdout(f):
-                                print(latex(giac(self.tensor[k])))
-                        out = f.getvalue()
-
-                        out = out.replace(r"\\",r"\\\\").replace("\\text{","").replace("\"}\"","").replace('\"','').replace('\\}','}').replace('\\{','{')#.replace('\\\\','\\')
-
-                        display_IP(Math_IP(gp_pretty_latex(out)))
-
-                    else:
-
-                        f = io.StringIO()
-                        with redirect_stdout(f):
-                            print((self.tensor[k]))
-                        out = f.getvalue()
-
-                        string = sp_latex(sp_simplify(sp_Array(sp_sympify(out))))
-
-                        display_IP(Math_IP(string))
-
-            
         else:
 
             count = 0
@@ -549,18 +482,8 @@ class LeviCivita():
                     
                 for l in index.split(','):
                         
-                    if core_calc == 'gp':
 
-                        f = io.StringIO()
-                        with redirect_stdout(f):
-                            print(p[i])
-                        out = f.getvalue()
-                            
-                        string = '%s{}%s{%s}'%(string,l,out)
-                    
-                    elif core_calc == 'sp':
-
-                        string = '%s{}%s{%s}'%(string,l,str(p[i]))
+                    string = '%s{}%s{%s}'%(string,l,str(p[i]))
 
                     i += 1
                     
@@ -570,28 +493,8 @@ class LeviCivita():
                     
                     #display_IP(Math(string))
 
-                    if core_calc == 'gp':
 
-                        if simplify == False:
-
-                            display(valor,string)
-
-                        else:
-
-                            f = io.StringIO()
-                            with redirect_stdout(f):
-                                print(valor)
-                            out = f.getvalue()
-
-                            string2 = sp_latex(sp_simplify(sp_sympify(out)))
-
-                            string = "%s = %s"%(string,string2)
-
-                            display_IP(Math_IP(string))
-
-                    elif core_calc == 'sp':
-
-                        display(valor,string)
+                    display(valor,string)
 
                     count += 1
 
@@ -602,10 +505,6 @@ class LeviCivita():
 
     def display_spatial(self, index=None, aslist = None, simplify = False):
 
-        if core_calc == 'sp' and simplify == True:
-
-            warn("The simplify argument is intended to be used only with giacpy.\n The result is not affected when using Sympy.")
-        
         sequence_sp = ordenar(self.n - 1)
 
 
@@ -633,9 +532,8 @@ class LeviCivita():
                 break 
             k += 1
 
-        if core_calc == 'sp':
 
-            init_printing()
+        init_printing()
 
         if k == len(sequence_sp):
 
@@ -654,59 +552,14 @@ class LeviCivita():
 
             if rank == 1 and index == '^':
                 
-                if core_calc == 'sp':
 
-                    display_IP(Array(self.tensor_sp[k]).reshape(dim,1))
-
-                elif core_calc == 'gp':
-
-                    f = io.StringIO()
-
-                    with redirect_stdout(f):
-
-                        print(latex(giac(self.tensor_sp[k]).transpose()))
-                    out = f.getvalue()
-
-                    out = out.replace(r"\\",r"\\\\").replace("\\text{","").replace("\"}\"","").replace('\"','').replace('\\}','}').replace('\\{','{')#.replace('\\\\','\\')
-
-                    display_IP(Math_IP(gp_pretty_latex(out)))
+                display_IP(Array(self.tensor_sp[k]).reshape(dim,1))
 
             else:
 
-                if core_calc == 'sp':
             
-                    display_IP(Array(self.tensor_sp[k]))
+                display_IP(Array(self.tensor_sp[k]))
 
-                elif core_calc == 'gp':
-
-                    if simplify == False:
-
-                        f = io.StringIO()
-
-                        if rank != 1:
-                            with redirect_stdout(f):
-                                print(latex(matrix(self.tensor_sp[k])))
-                        else:
-                             with redirect_stdout(f):
-                                print(latex(giac(self.tensor_sp[k])))
-                        out = f.getvalue()
-
-                        out = out.replace(r"\\",r"\\\\").replace("\\text{","").replace("\"}\"","").replace('\"','').replace('\\}','}').replace('\\{','{')#.replace('\\\\','\\')
-
-                        display_IP(Math_IP(gp_pretty_latex(out)))
-
-                    else:
-
-                        f = io.StringIO()
-                        with redirect_stdout(f):
-                            print((self.tensor_sp[k]))
-                        out = f.getvalue()
-
-                        string = sp_latex(sp_simplify(sp_Array(sp_sympify(out))))
-
-                        display_IP(Math_IP(string))
-
-            
         else:
 
             count = 0
@@ -729,18 +582,8 @@ class LeviCivita():
                     
                 for l in index.split(','):
                         
-                    if core_calc == 'gp':
 
-                        f = io.StringIO()
-                        with redirect_stdout(f):
-                            print(p[i])
-                        out = f.getvalue()
-                            
-                        string = '%s{}%s{%s}'%(string,l,out)
-                    
-                    elif core_calc == 'sp':
-
-                        string = '%s{}%s{%s}'%(string,l,str(p[i]))
+                    string = '%s{}%s{%s}'%(string,l,str(p[i]))
 
                     i += 1
                     
@@ -750,28 +593,8 @@ class LeviCivita():
                     
                     #display_IP(Math(string))
 
-                    if core_calc == 'gp':
 
-                        if simplify == False:
-
-                            display(valor,string)
-
-                        else:
-
-                            f = io.StringIO()
-                            with redirect_stdout(f):
-                                print(valor)
-                            out = f.getvalue()
-
-                            string2 = sp_latex(sp_simplify(sp_sympify(out)))
-
-                            string = "%s = %s"%(string,string2)
-
-                            display_IP(Math_IP(string))
-
-                    elif core_calc == 'sp':
-
-                        display(valor,string)
+                    display(valor,string)
 
                     count += 1
 
