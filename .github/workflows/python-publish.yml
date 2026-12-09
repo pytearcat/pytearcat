@@ -29,17 +29,33 @@ jobs:
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
-        pip install setuptools
-        pip install build
-        pip install wheel
+        python -m pip install build twine
     - name: Extract tag name
       id: tag
-      run: echo ::set-output name=TAG_NAME::$(echo $GITHUB_REF | cut -d / -f 3)
-    - name: Update version in setup.py
+      shell: bash
       run: |
-        sed -i "s/{{VERSION_PLACEHOLDER}}/${{ steps.tag.outputs.TAG_NAME }}/g" setup.py
-    - name: Build a binary wheel
-      run: python setup.py sdist bdist_wheel
+        tag="${GITHUB_REF_NAME}"
+        version="${tag#v}"
+        echo "version=${version}" >> "$GITHUB_OUTPUT"
+    - name: Update version in setup.py
+      env:
+        PACKAGE_VERSION: ${{ steps.tag.outputs.version }}
+      run: |
+        python - <<'PY'
+        import os
+        from pathlib import Path
+
+        setup_file = Path("setup.py")
+        setup_source = setup_file.read_text()
+        placeholder = "{{VERSION_PLACEHOLDER}}"
+        if setup_source.count(placeholder) != 1:
+            raise RuntimeError(f"Expected exactly one {placeholder} in setup.py")
+        setup_file.write_text(setup_source.replace(placeholder, os.environ["PACKAGE_VERSION"]))
+        PY
+    - name: Build distributions
+      run: python -m build
+    - name: Check distribution metadata
+      run: python -m twine check dist/*
     - name: Publish package
       uses: pypa/gh-action-pypi-publish@release/v1.10
       with:
