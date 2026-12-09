@@ -1,8 +1,12 @@
 from IPython.display import display as display_IP, Math as Math_IP, Latex as Latex_IP
-import pkg_resources
+from importlib.metadata import distributions
+import re
 
 __required = {'jupyter','numpy' ,'sympy', 'tqdm'}
-__installed = {pkg.key for pkg in pkg_resources.working_set}
+__installed = {
+    re.sub(r"[-_.]+", "-", distribution.metadata["Name"]).lower()
+    for distribution in distributions()
+}
 __missing = __required - __installed
 
 if len(__missing) != 0:
