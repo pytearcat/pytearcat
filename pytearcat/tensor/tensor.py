@@ -2192,7 +2192,16 @@ def tensor_series(element):
     Compute the series of an element.
     '''
 
+    expanded = expand(element)
 
-    result = series(expand(element), config.ord_var,0, config.ord_n+1)
+    # A zero factor times an Order term becomes O(0) in SymPy (for example,
+    # 0 * O(delta**2)), and series() cannot read the order of O(0). O(0) is
+    # identically zero, so remove those terms before calling series().
+    expanded = expanded.replace(
+        lambda term: isinstance(term, Order) and term.expr == 0,
+        lambda term: 0,
+    )
+
+    result = series(expanded, config.ord_var,0, config.ord_n+1)
 
     return result
